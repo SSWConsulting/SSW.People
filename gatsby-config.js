@@ -4,31 +4,23 @@ require('dotenv').config({
   path: `.env.${process.env.NODE_ENV}`,
 });
 
+const rejectFrontMatter = () => {
+  throw new Error('Use YAML front matter (---). JavaScript is not allowed.');
+};
+
 const getPlugins = () => {
   let plugins = [
     'gatsby-plugin-react-helmet',
     'gatsby-plugin-sitemap',
     'gatsby-transformer-json',
     {
-      resolve: 'gatsby-source-git',
+      resolve: 'gatsby-source-git-shallow',
       options: {
         name: 'people',
         remote: `${siteConfig.profilesRepo}.git`,
-        // Optionally supply a branch. If none supplied, you'll get the default branch.
         branch: 'main',
-        // Tailor which files get imported eg. import the docs folder from a codebase.
-        patterns: '*-*/**',
-      },
-    },
-    {
-      resolve: 'gatsby-source-git',
-      options: {
-        name: 'people',
-        remote: `${siteConfig.profilesRepo}.git`,
-        // Optionally supply a branch. If none supplied, you'll get the default branch.
-        branch: 'main',
-        // Tailor which files get imported eg. import the docs folder from a codebase.
-        patterns: 'badges/**',
+        // Profile folders (First-Last/**) and the shared badge images.
+        patterns: ['*-*/**', 'badges/**'],
       },
     },
     {
@@ -44,6 +36,15 @@ const getPlugins = () => {
     {
       resolve: 'gatsby-transformer-remark',
       options: {
+        // Profiles use YAML front matter. Do not run JavaScript front
+        // matter: fail the build for that file instead. gray-matter reads
+        // `engines` because gatsby-transformer-remark 3 passes its options
+        // to it (on-node-create.js). The option is not in the plugin's
+        // schema, so Gatsby warns about it on each build.
+        engines: {
+          js: rejectFrontMatter,
+          javascript: rejectFrontMatter,
+        },
         plugins: [
           {
             resolve: '@raae/gatsby-remark-oembed',
