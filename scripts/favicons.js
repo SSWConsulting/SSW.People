@@ -1,4 +1,4 @@
-const favicons = require('favicons');
+const { favicons } = require('favicons');
 const path = require('path');
 const fs = require('fs');
 
@@ -41,38 +41,22 @@ const configuration = {
   },
 };
 
-const callback = function (err, res) {
-  if (err) {
+const writeAll = (folder, items) =>
+  Promise.all(
+    items.map((item) =>
+      fs.promises.writeFile(path.resolve(folder, item.name), item.contents)
+    )
+  );
+
+favicons(source, configuration)
+  .then((res) =>
+    Promise.all([
+      writeAll(dir, res.images),
+      writeAll(path.resolve(__dirname, '../public/'), res.files),
+    ])
+  )
+  .catch((err) => {
     // eslint-disable-next-line no-console
-    console.log(err.message);
-    return;
-  }
-
-  res.images.forEach((image) => {
-    fs.writeFile(
-      path.resolve(__dirname, '../public/icons/', image.name),
-      image.contents,
-      (err) => {
-        if (err) {
-          // eslint-disable-next-line no-console
-          console.log(err);
-        }
-      }
-    );
+    console.error(err);
+    process.exitCode = 1;
   });
-
-  res.files.forEach((file) => {
-    fs.writeFile(
-      path.resolve(__dirname, '../public/', file.name),
-      file.contents,
-      (err) => {
-        if (err) {
-          // eslint-disable-next-line no-console
-          console.log(err);
-        }
-      }
-    );
-  });
-};
-
-favicons(source, configuration, callback);
