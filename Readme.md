@@ -17,7 +17,7 @@ This is a Gatsby generated site pulling data from:
 
 ### Required Tools
 
-- Install nodejs via <https://nodejs.org/en/> (LTS Version, last tested with 20)
+- Install nodejs via <https://nodejs.org/en/> (version 22.19 or later; `.nvmrc` names the major version)
 - Install yarn via <https://yarnpkg.com/lang/en/docs/install/> (Used for package management)
   
 ### Getting ready for development
