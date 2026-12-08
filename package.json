@@ -19,6 +19,13 @@
     "test:unit": "ava \"src/**/*.test.js\" \"plugins/**/*.test.js\"",
     "lint": "eslint --max-warnings=0 ."
   },
+  "ava": {
+    "files": [
+      "src/**/*.test.js",
+      "scripts/**/*.test.js",
+      "plugins/**/*.test.js"
+    ]
+  },
   "greenkeeper": {
     "ignore": [
       "ava"
