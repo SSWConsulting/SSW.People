@@ -19,7 +19,7 @@ jobs:
   build-code:
     name: Gatsby
     runs-on: ubuntu-latest
-    # A normal build takes under 10 minutes. Stop a stuck build early.
+    # A normal build takes 2 to 4 minutes. Stop a stuck build early.
     timeout-minutes: 30
     environment: ${{ inputs.environment }}
     steps:
