@@ -24,7 +24,7 @@ jobs:
     environment: ${{ inputs.environment }}
     steps:
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.branch_name }}
           persist-credentials: false
@@ -60,7 +60,7 @@ jobs:
       # old fixed keys were never updated, so builds started from a stale
       # snapshot and could miss files copied from profiles (e.g. SVG badges).
       - name: Restore Gatsby cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             .cache
@@ -70,7 +70,7 @@ jobs:
             gatsby-build-${{ runner.os }}-
 
       - name: Use Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: 'yarn'
@@ -86,7 +86,7 @@ jobs:
       # Only main saves, so PR and release builds don't fill the cache quota.
       - name: Save Gatsby cache
         if: github.ref == 'refs/heads/main'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             .cache
@@ -104,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.branch_name }}
           persist-credentials: false
