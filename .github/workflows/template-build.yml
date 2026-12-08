@@ -11,19 +11,25 @@ on:
         required: true
         description: 'The environment to build for'
 
+permissions:
+  contents: read
+
 jobs:
 
   build-code:
     name: Gatsby
     runs-on: ubuntu-latest
+    # A normal build takes 2 to 4 minutes. Stop a stuck build early.
+    timeout-minutes: 30
     environment: ${{ inputs.environment }}
     steps:
 
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.branch_name }}
+          persist-credentials: false
 
-      - uses: cschleiden/replace-tokens@v1
+      - uses: cschleiden/replace-tokens@63252851d87eb5cb853019ba8538b5c51813779d # v1.4
         with:
           tokenPrefix: '#{'
           tokenSuffix: '}'
@@ -47,9 +53,7 @@ jobs:
           COMMIT_HASH: ${{ github.sha }}
 
       - name: Rename env file
-        run: |
-          mv .env.template .env.production
-          cat .env.production
+        run: mv .env.template .env.production
 
       # .cache and public are cached together so they always match. Each main
       # build saves a fresh copy and every build restores the latest one. The
@@ -98,10 +102,12 @@ jobs:
   build-infra:
     name: Infra
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.branch_name }}
+          persist-credentials: false
           sparse-checkout: |
             infra
 
