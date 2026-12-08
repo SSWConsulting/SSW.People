@@ -3,6 +3,9 @@
   "license": "MIT",
   "author": "SSWDevelopers <SSWDevelopers@ssw.com.au>",
   "type": "commonjs",
+  "engines": {
+    "node": ">=22.19"
+  },
   "scripts": {
     "dev": "gatsby develop",
     "serve": "gatsby serve",
@@ -123,7 +126,9 @@
     "⚠️  gatsby-transformer-remark": "Locked to ^3.2.0 - Due to gatsby-remark-custom-blocks relying on the locked version",
     "⚠️  gatsby-remark-relative-images": "Locked to ^0.3.0 - Updating breaks stuff",
     "📦 mkdirp": "Added to have a simple cross-platform way of creating a directory",
-    "📦 plugins/": "Local Gatsby plugin: gatsby-source-git-shallow replaces gatsby-source-git"
+    "📦 plugins/": "Local Gatsby plugin: gatsby-source-git-shallow replaces gatsby-source-git",
+    "📦 resolutions bundlesize": "remcalc depends on bundlesize, but no script runs it. 0.18 drops its old dependencies",
+    "📦 resolutions serialize-javascript": "css-minimizer-webpack-plugin and terser-webpack-plugin ask for v5 and v6. v7 keeps the same serialize() API, and the build output matched the build before"
   },
   "resolutions": {
     "@ardatan/relay-compiler/immutable": "~3.8.4",
