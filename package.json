@@ -15,7 +15,7 @@
     "build:favicons": "node scripts/favicons",
     "build": "yarn run build:dir && yarn run build:favicons && gatsby build --prefix-paths --log-pages",
     "devbuild": "yarn run build:dir && yarn run build:favicons && gatsby build",
-    "test": "ava **/*.test.js --verbose",
+    "test": "ava --verbose",
     "test:unit": "ava \"src/**/*.test.js\" \"plugins/**/*.test.js\"",
     "lint": "eslint --max-warnings=0 ."
   },

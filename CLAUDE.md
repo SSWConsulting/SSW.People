@@ -11,7 +11,7 @@ Package manager is **yarn 4** (Berry). Node 22 LTS (`.nvmrc`).
 - `yarn devbuild` — same as build, without prefix paths / page log
 - `yarn serve` / `yarn ssr` — serve a built site (`ssr` = build then serve)
 - `yarn lint` — eslint with `--max-warnings=0`
-- `yarn test` — runs `ava **/*.test.js --verbose`, including `scripts/lighthouse.test.js`, which needs Chrome and the live site
+- `yarn test` — runs ava on `src/**/*.test.js`, `scripts/**/*.test.js` and `plugins/**/*.test.js` (file list in `package.json` → `ava`). `scripts/lighthouse.test.js` runs only when `LIGHTHOUSE_URL` is set (optional `LIGHTHOUSE_PRESET=desktop`, `LIGHTHOUSE_MIN_SCORE`)
 - `yarn test:unit` - runs only the tests in `src/` and `plugins/`. CI runs it before each build. A new test folder must also go in `ava.files` in `package.json`, because ava skips CLI paths that `ava.files` does not match
 - `yarn format` — prettier on `src/**/*.js`
 
