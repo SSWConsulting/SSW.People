@@ -63,3 +63,13 @@ See `packageComments` and `resolutions` in `package.json`:
 - Lint is zero-warnings: `eslint --max-warnings=0`. `no-console` is `warn`, so any new `console.*` call will fail CI unless wrapped in `eslint-disable`.
 - `prop-types` is `warn` — keep PropTypes on new components.
 - Branching: branch off `main` per the Readme; `release/xx` is the production branch and merges to `main` deploy to staging.
+
+## Pull Requests
+
+When creating a pull request, read `.github/pull_request_template.md` and use it as the PR body. `gh pr create --body` bypasses the template, so fill it in yourself:
+
+1. Keep every heading and bold label, in the template's order.
+2. Follow each `INSTRUCTIONS` comment, then replace it with your answer.
+3. Report only evidence and reviews that actually happened. Where something wasn't verified, say so.
+
+The body is ready when every section has an answer and no HTML comments remain.
