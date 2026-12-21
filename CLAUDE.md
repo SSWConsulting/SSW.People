@@ -4,14 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Package manager is **yarn 4** (Berry). Node 20 LTS.
+Package manager is **yarn 4** (Berry). Node 22 LTS (`.nvmrc`).
 
 - `yarn dev` — Gatsby develop server (requires `.env.development`)
 - `yarn build` — generates favicons, then `gatsby build --prefix-paths --log-pages` (requires `.env.production`)
 - `yarn devbuild` — same as build, without prefix paths / page log
 - `yarn serve` / `yarn ssr` — serve a built site (`ssr` = build then serve)
 - `yarn lint` — eslint with `--max-warnings=0`
-- `yarn test` — runs `ava **/*.test.js --verbose` (currently only `scripts/lighthouse.test.js`)
+- `yarn test` — runs `ava **/*.test.js --verbose`, including `scripts/lighthouse.test.js`, which needs Chrome and the live site
+- `yarn test:unit` - runs only the tests in `src/` and `plugins/`. CI runs it before each build. A new test folder must also go in `ava.files` in `package.json`, because ava skips CLI paths that `ava.files` does not match
 - `yarn format` — prettier on `src/**/*.js`
 
 `.env.development` and `.env.production` are required for `dev` and `build` respectively. Variables are listed in `.env.template`; values are stored in the SSW Keeper record.
@@ -20,7 +21,7 @@ Package manager is **yarn 4** (Berry). Node 20 LTS.
 
 This is a **Gatsby 5** site that generates one page per SSW employee by merging three data sources at build time:
 
-1. **Markdown profiles** sourced via `gatsby-source-git` from [SSW.People.Profiles](https://github.com/SSWConsulting/SSW.People.Profiles) (`*-*/**` and `badges/**` patterns). The `frontmatter.id` is the join key.
+1. **Markdown profiles** sourced by the local plugin `plugins/gatsby-source-git-shallow` (a shallow clone into `.cache`) from [SSW.People.Profiles](https://github.com/SSWConsulting/SSW.People.Profiles) (`*-*/**` and `badges/**` patterns). The `frontmatter.id` is the join key.
 2. **Dynamics CRM** — `src/helpers/CRMApi.js` calls Microsoft Dataverse with an OAuth client-credentials flow (`CRM_*` env vars) for employees, sites, and skills. `SampleProfileCRMData.json` is appended for the sample profile.
 3. **YouTube Data API** — playlist items per user (`YOUTUBE_API_KEY`).
 
@@ -46,12 +47,15 @@ When `CHINA_BUILD=TRUE`, `pathPrefix` is suffixed with `-cn` and `chinaHelper.cl
 
 ### Pinned dependencies (do not bump blindly)
 
-See `packageComments` in `package.json`:
+See `packageComments` and `resolutions` in `package.json`:
 - `gatsby-remark-custom-blocks` ^3.2.0 — locked for compatibility with `gatsby-transformer-remark` ^3.2.0
-- `gatsby-transformer-remark` ^3.2.0 — locked because of the above
-- `favicons` 6.2.2 — see jantimon/favicons-webpack-plugin#309
+- `gatsby-transformer-remark` ^3.2.0 — locked because of the above. Version 4 and later use a CommonMark parser, which renders some existing profiles differently.
 - `gatsby-remark-relative-images` ^0.3.0 — newer versions break image handling
-- `sharp` resolution pinned to `0.33.2`
+- `resolutions` lift transitive packages that Gatsby and old plugins pin to old versions. When you change or remove one, run a full build and compare the output with the build before.
+
+### Local plugins (`plugins/`)
+
+- `gatsby-source-git-shallow`: replaces the unmaintained `gatsby-source-git`. It fails the build if the profiles repo cannot be synced.
 
 ## Conventions
 
