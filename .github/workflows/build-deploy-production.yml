@@ -9,6 +9,11 @@ on:
 concurrency:
   group: production
 
+# id-token: write lets the deploy job sign in to Azure with OIDC
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
 
   build:
