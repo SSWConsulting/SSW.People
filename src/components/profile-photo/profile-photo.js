@@ -12,9 +12,7 @@ const Image = ({ hover, profileImage, sketchImage }) => {
       ? profileImage.src
       : ProfilePlaceholder;
 
-  return (
-    <img className="profile-image p-2 mx-auto" src={src} alt="Profile" />
-  );
+  return <img className="profile-image p-2 mx-auto" src={src} alt="Profile" />;
 };
 
 Image.propTypes = {
@@ -34,8 +32,6 @@ const ProfilePhoto = ({ profileImage, sketchImage, children }) => {
   return (
     <div
       className="border rounded-sm mb-4 shadow-md relative text-center"
-      role="gridcell"
-      tabIndex="0"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
